@@ -1,0 +1,22 @@
+# --- Build output ---
+obj/
+Debug/
+*.o
+*.d
+*.elf
+*.bin
+*.hex
+*.map
+*.lst
+
+# --- MounRiver Studio local state ---
+.mrs/
+.settings/
+*.snapshot
+
+# --- OS / editor junk ---
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.fuse_hidden*
