@@ -5,7 +5,7 @@
  * Concurrency: these functions are NOT atomic. When a buffer is shared
  * between an ISR and main context (as the SPI driver does), the main-context
  * side must wrap calls in __disable_irq()/__enable_irq(). See the SPI_*
- * wrappers in spi_slave.c — application code should use those, not these.
+ * wrappers in spi_slave.c -- application code should use those, not these.
  ******************************************************************************/
 
 #ifndef __CIRCULAR_BUFFER_H

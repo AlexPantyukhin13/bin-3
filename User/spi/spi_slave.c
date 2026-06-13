@@ -156,7 +156,7 @@ void SPI1_IRQHandler(void)
         else
         {
             // Buffer empty: just disable the TX interrupt. Do NOT stuff a
-            // default byte into DR — that injects stray 0x00s into the
+            // default byte into DR -- that injects stray 0x00s into the
             // middle of a response when queueing races this ISR.
             SPI_I2S_ITConfig(SPI1, SPI_I2S_IT_TXE, DISABLE);
         }
@@ -191,7 +191,7 @@ uint16_t SPI_Send_Data(uint8_t *data, uint16_t length)
     }
 
     // NOTE: TXE is intentionally NOT enabled here. The RXNE handler
-    // enables it once the master starts clocking — enabling it while the
+    // enables it once the master starts clocking -- enabling it while the
     // bus is idle would drain the buffer instantly (see ISR comment).
 
     exit_critical(irq_state);

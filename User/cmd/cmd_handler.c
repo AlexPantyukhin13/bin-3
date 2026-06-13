@@ -4,7 +4,7 @@
  *
  * Frame layout (after HDLC de-framing, CRC already verified by minihdlc):
  *   frame[0] = CMD byte
- *   frame[1] = PARAM byte — present only for PWM (_2) and SET_SPEED (0x40)
+ *   frame[1] = PARAM byte -- present only for PWM (_2) and SET_SPEED (0x40)
  *
  * Length validation: PWM/SET_SPEED require length == 2, all other commands
  * require length == 1. Frames failing validation are silently dropped.
@@ -15,7 +15,7 @@
 #include "hdlc/minihdlc.h"
 #include "debug.h"
 
-/* UART (PD5, 115200) trace of every dispatched frame — set to 1 to debug */
+/* UART (PD5, 115200) trace of every dispatched frame -- set to 1 to debug */
 #define CMD_DEBUG_LOG   0
 
 /* Does this command carry a one-byte parameter? */
@@ -92,6 +92,12 @@ void Cmd_Frame_Handler(const uint8_t *frame, uint16_t length)
         case CMD_BOTH_BREATHE:
             Nixie_Set_Breathe(NIXIE_LEFT);
             Nixie_Set_Breathe(NIXIE_RIGHT);
+            break;
+        case CMD_BOTH_JUMP:
+            Nixie_Set_Jump();
+            break;
+        case CMD_BOTH_ANTIPOISON:
+            Nixie_Set_Antipoison();
             break;
 
         /* Global */

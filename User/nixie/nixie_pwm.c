@@ -73,17 +73,21 @@ void Nixie_PWM_Init (void) {
 
 // Timer 1 Channel 3 (left dot, PC3). Duty clamped to the timer period.
 void Nixie_Left_PWM_set_duty (uint16_t value) {
-    if (value > NIXIE_ARR) {
-        value = NIXIE_ARR;
+    // Allow CCR up to ARR+1: in edge-aligned PWM1 the output is high while
+    // CNT < CCR, so a compare strictly greater than ARR keeps it high for the
+    // whole period (true 100%). Clamping to ARR would cap brightness at
+    // ARR/(ARR+1) = 99.6%.
+    if (value > NIXIE_ARR + 1U) {
+        value = NIXIE_ARR + 1U;
     }
 
     TIM_SetCompare3 (TIM1, value);
 }
 
-// Timer 1 Channel 1 (right dot, PD2). Duty clamped to the timer period.
+// Timer 1 Channel 1 (right dot, PD2). Duty clamped to ARR+1 (true 100%).
 void Nixie_Right_PWM_set_duty (uint16_t value) {
-    if (value > NIXIE_ARR) {
-        value = NIXIE_ARR;
+    if (value > NIXIE_ARR + 1U) {
+        value = NIXIE_ARR + 1U;
     }
 
     TIM_SetCompare1 (TIM1, value);

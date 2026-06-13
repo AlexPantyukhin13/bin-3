@@ -26,7 +26,7 @@ void Tick_Init(void)
 
     RCC_APB1PeriphClockCmd(RCC_APB1Periph_TIM2, ENABLE);
 
-    /* 1 µs per timer tick, update every 1000 ticks = 1 ms */
+    /* 1 uss per timer tick, update every 1000 ticks = 1 ms */
     TIM_TimeBaseInitStructure.TIM_Prescaler     = (uint16_t)(SystemCoreClock / 1000000UL - 1UL);
     TIM_TimeBaseInitStructure.TIM_Period        = 999;
     TIM_TimeBaseInitStructure.TIM_ClockDivision = TIM_CKD_DIV1;

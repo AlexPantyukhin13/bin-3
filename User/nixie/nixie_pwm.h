@@ -3,9 +3,11 @@
  * Description: TIM1-based PWM driver for the two nixie dot channels.
  *              Left dot  = PC3 / TIM1_CH3, right dot = PD2 / TIM1_CH1.
  *
- * Resolution: NIXIE_LEVELS steps (duty 0..NIXIE_ARR) at NIXIE_FREQ_HZ.
- * NIXIE_LEVELS must stay in sync with gamma_correction_values[], whose
- * entries span 0..250 — i.e. 251 levels (duty NIXIE_ARR = fully on).
+ * Resolution: duty 0..NIXIE_LEVELS at NIXIE_FREQ_HZ, matching the
+ * gamma_correction_values[] range 0..250. The PWM period is NIXIE_LEVELS
+ * timer counts (ARR = NIXIE_LEVELS - 1); a compare of NIXIE_LEVELS (= ARR+1)
+ * is the fully-on case -- the output stays high for the whole period (100%),
+ * whereas ARR alone would only reach ARR/(ARR+1) = 99.6%.
  ******************************************************************************/
 
 #ifndef NIXIE_PWM_H

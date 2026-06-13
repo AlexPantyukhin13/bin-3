@@ -54,7 +54,7 @@ void SPI1_IRQ_Init(void);
 /* Queue up to `length` bytes for transmission. Returns the number actually
    queued (less than `length` if the TX buffer fills). The queued bytes start
    leaving on the NEXT master transfer; while idle nothing is transmitted.
-   Queue a complete response frame in ONE call — per-byte queueing races the
+   Queue a complete response frame in ONE call -- per-byte queueing races the
    ISR. */
 uint16_t SPI_Send_Data(uint8_t *data, uint16_t length);
 

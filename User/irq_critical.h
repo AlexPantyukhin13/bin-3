@@ -3,7 +3,7 @@
  * Description: Interrupt-state-preserving critical sections (RISC-V, CH32).
  *
  * A bare __disable_irq()/__enable_irq() pair unconditionally re-enables
- * interrupts on exit — wrong if the caller already had them disabled
+ * interrupts on exit -- wrong if the caller already had them disabled
  * (nested critical sections, calls from an ISR). enter_critical() atomically
  * reads mstatus and clears MIE in a single csrrc instruction;
  * exit_critical() restores only what was set on entry.
@@ -33,7 +33,7 @@ static inline uint32_t enter_critical(void)
 
 static inline void exit_critical(uint32_t prev)
 {
-    if(prev & MSTATUS_MIE)  /* MIE was set on entry — re-enable */
+    if(prev & MSTATUS_MIE)  /* MIE was set on entry -- re-enable */
     {
         __asm volatile ("csrs mstatus, %0" : : "r"(MSTATUS_MIE) : "memory");
     }

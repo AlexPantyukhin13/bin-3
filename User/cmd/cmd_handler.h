@@ -1,6 +1,6 @@
 /******************************************************************************
  * File: cmd_handler.h
- * Description: Nixie dot command dispatcher — miniHDLC frame handler.
+ * Description: Nixie dot command dispatcher -- miniHDLC frame handler.
  *              Command encoding: high nibble = target, low nibble = action
  *              (see docs/commands.md).
  ******************************************************************************/
@@ -24,6 +24,8 @@
 #define CMD_BOTH_ON         0x31
 #define CMD_BOTH_PWM        0x32
 #define CMD_BOTH_BREATHE    0x33
+#define CMD_BOTH_JUMP       0x34    /* light crossfades between both dots */
+#define CMD_BOTH_ANTIPOISON 0x35    /* timed full-brightness cathode cleanse */
 
 #define CMD_SET_SPEED       0x40
 

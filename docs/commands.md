@@ -42,6 +42,8 @@ The command byte is split into two nibbles:
 | `_1`          | ON (full brightness) |
 | `_2`          | PWM — set brightness, requires PARAM byte |
 | `_3`          | BREATHE — start breathe animation |
+| `_4`          | JUMP — crossfade a point of light between both dots (both target only) |
+| `_5`          | ANTIPOISON — timed full-brightness cathode cleanse (both target only) |
 
 ---
 
@@ -61,7 +63,9 @@ The command byte is split into two nibbles:
 | `0x31` | —     | Both ON |
 | `0x32` | 1–100 | Both PWM — set brightness |
 | `0x33` | —     | Both BREATHE |
-| `0x40` | 1–10  | Set breathe speed (global) |
+| `0x34` | —     | Both JUMP — light crossfades L↔R, starting on the left |
+| `0x35` | —     | Both ANTIPOISON — both dots full ~30 s, then off (de-poison) |
+| `0x40` | 1–10  | Set breathe/jump speed (global) |
 
 ---
 
@@ -73,12 +77,32 @@ The command byte is split into two nibbles:
 - Values outside 1–100 are clamped  
 - Internally mapped through `gamma_correction_values[]` for perceptually linear steps
 
-### Breathe speed (PARAM for `0x40`)
+### Breathe / jump speed (PARAM for `0x40`)
 
 - Range: `1` (slowest) to `10` (fastest)  
 - Default: `5`  
-- Affects both dots when they are in breathe mode  
+- Affects both dots when they are in breathe mode, and paces the JUMP crossfade  
 - Values outside 1–10 are clamped
+
+### Jump (`0x34`)
+
+- Takes no PARAM (length must be 1)  
+- A single point of light crossfades smoothly back and forth between the two
+  dots; the active dot reaches full brightness while the other is dark  
+- Always starts on the **left** dot and first moves left → right  
+- Movement speed is the global animation speed set with `0x40` (1–10)  
+- Coordinated, two-dot mode: any per-dot command (`0x1x`/`0x2x`) or `Both
+  OFF/ON/PWM/BREATHE` cancels the jump
+
+### Anti-poison (`0x35`)
+
+- Takes no PARAM (length must be 1)  
+- Holds **both** dots at full brightness for a fixed duration
+  (`ANTIPOISON_DURATION_MS`, default 30 s), then switches them off
+  automatically  
+- Re-ionises / de-poisons the neon cathodes; counters the "dark effect" where
+  a dot that has sat dark strikes dim when first turned on  
+- Any other command cancels the run early
 
 ---
 
@@ -107,8 +131,12 @@ sent (the master sees only `0x00` fill).
 - `OFF` (`_0`) sets brightness to 0 and exits breathe mode  
 - `PWM` (`_2`) sets a fixed brightness and exits breathe mode  
 - `BREATHE` (`_3`) starts the breathe animation from the current brightness  
+- `JUMP` (`0x34`) starts the L↔R crossfade from the left dot; per-dot or other
+  both-dot commands cancel it  
+- `ANTIPOISON` (`0x35`) drives both dots full for a fixed time then turns them
+  off; any other command cancels it early  
 - Sending a new command to one dot does not affect the other  
-- `SET_BREATHE_SPEED` (`0x40`) takes effect on the next breathe cycle step
+- `SET_SPEED` (`0x40`) takes effect on the next breathe/jump step
 
 ---
 
@@ -130,9 +158,19 @@ Start breathe on both dots:
 7E  33  [CRC_LO]  [CRC_HI]  7E
 ```
 
-Set breathe speed to 8:
+Set breathe/jump speed to 8:
 ```
 7E  40  08  [CRC_LO]  [CRC_HI]  7E
+```
+
+Start the jump (light hops L↔R, starting on the left):
+```
+7E  34  [CRC_LO]  [CRC_HI]  7E
+```
+
+Run the anti-poison cleanse (both full ~30 s, then off):
+```
+7E  35  [CRC_LO]  [CRC_HI]  7E
 ```
 
 Turn both dots off:

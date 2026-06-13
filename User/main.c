@@ -1,12 +1,12 @@
 /******************************************************************************
  * File: main.c
- * Description: CH32V003F4P6 SPI slave — nixie dot controller.
+ * Description: CH32V003F4P6 SPI slave -- nixie dot controller.
  *
  * Data path:
- *   SPI master → SPI1 (slave, IRQ + circular buffers)
- *             → minihdlc decoder (CRC-CCITT-16)
- *             → Cmd_Frame_Handler (docs/commands.md)
- *             → nixie_control state machine → TIM1 PWM (left PC3, right PD2)
+ *   SPI master --> SPI1 (slave, IRQ + circular buffers)
+ *             --> minihdlc decoder (CRC-CCITT-16)
+ *             --> Cmd_Frame_Handler (docs/commands.md)
+ *             --> nixie_control state machine --> TIM1 PWM (left PC3, right PD2)
  ******************************************************************************/
 
 #include "debug.h"
@@ -18,11 +18,11 @@
 #include "cmd/cmd_handler.h"
 
 /* Debug: print every byte received over SPI to UART (PD5, 115200).
-   Very noisy and slow (~520 us per byte) — keep 0 in production builds. */
+   Very noisy and slow (~520 us per byte) -- keep 0 in production builds. */
 #define SPI_RX_DEBUG    0
 
 /******************************************************************************
- * SPI → minihdlc sendchar bridge.
+ * SPI --> minihdlc sendchar bridge.
  *
  * minihdlc emits the response frame one byte at a time. Queueing bytes into
  * the SPI TX buffer one-by-one races the TXE ISR (it can run between two
